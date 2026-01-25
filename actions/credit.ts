@@ -1,14 +1,15 @@
 "use server";
 import Credit from "@/models/credit";
 import db from "@/utils/db";
-import { currentUser } from "@clerk/nextjs/server";
+// import { currentUser } from "@clerk/nextjs/server";
 
 export const saveCreditToDb = async (amount: number, credits: number) => {
   try {
     await db();
 
-    const user = await currentUser();
-    const userEmail = user?.emailAddresses[0].emailAddress;
+    // const user = await currentUser();
+    // const userEmail = user?.emailAddresses[0].emailAddress;
+    const userEmail = "dummy@example.com"; // Dummy user
 
     // check if the user already has a credit record
     const existingCredit = await Credit.findOne({ userEmail });
@@ -38,8 +39,9 @@ export const getUserCreditsDb = async () => {
   try {
     await db();
 
-    const user = await currentUser();
-    const userEmail = user?.emailAddresses[0].emailAddress;
+    // const user = await currentUser();
+    // const userEmail = user?.emailAddresses[0].emailAddress;
+    const userEmail = "dummy@example.com"; // Dummy user
 
     const credit = await Credit.findOne({ userEmail });
     return JSON.parse(JSON.stringify(credit));

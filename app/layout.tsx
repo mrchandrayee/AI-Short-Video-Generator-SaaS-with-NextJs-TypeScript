@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Audiowide } from "next/font/google";
 import "./globals.css";
 import TopNav from "@/components/nav/top-nav";
-import { ClerkProvider } from "@clerk/nextjs";
+// import { ClerkProvider } from "@clerk/nextjs";
 import { VideoProvider } from "@/context/video";
 import PayPalProvider from "@/context/paypal";
 
@@ -23,7 +23,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <ClerkProvider>
+    // <ClerkProvider>
       <html lang="en" className="dark">
         <body className={`${audiowide.variable} antialiased`}>
           <VideoProvider>
@@ -34,6 +34,6 @@ export default function RootLayout({
           </VideoProvider>
         </body>
       </html>
-    </ClerkProvider>
+    // </ClerkProvider>
   );
 }

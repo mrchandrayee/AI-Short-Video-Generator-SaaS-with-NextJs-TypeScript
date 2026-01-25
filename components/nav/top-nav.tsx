@@ -9,13 +9,14 @@ import {
 } from "@/components/ui/menubar";
 import Link from "next/link";
 import Image from "next/image";
-import { SignInButton, SignedIn, SignedOut, UserButton } from "@clerk/nextjs";
+// import { SignInButton, SignedIn, SignedOut, UserButton } from "@clerk/nextjs";
 import Credits from "@/components/nav/credits";
-import { currentUser } from "@clerk/nextjs/server";
+// import { currentUser } from "@clerk/nextjs/server";
 import { Toaster } from "react-hot-toast";
 
 export default async function TopNav() {
-  const user = await currentUser();
+  // const user = await currentUser();
+  const user = null; // Temporarily no user
 
   return (
     <Menubar className="flex items-center rounded-none h-14">
@@ -56,14 +57,14 @@ export default async function TopNav() {
           </MenubarContent>
         </MenubarMenu>
 
-        <MenubarMenu>
+        {/* <MenubarMenu>
           <SignedOut>
             <SignInButton />
           </SignedOut>
         </MenubarMenu>
         <SignedIn>
           <UserButton />
-        </SignedIn>
+        </SignedIn> */}
       </div>
       <Toaster />
     </Menubar>

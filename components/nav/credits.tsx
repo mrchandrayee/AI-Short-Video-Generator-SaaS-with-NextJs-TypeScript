@@ -1,6 +1,6 @@
 "use client";
 import React from "react";
-import { useUser } from "@clerk/nextjs";
+// import { useUser } from "@clerk/nextjs";
 import { Coins } from "lucide-react";
 import { useVideo } from "@/context/video";
 

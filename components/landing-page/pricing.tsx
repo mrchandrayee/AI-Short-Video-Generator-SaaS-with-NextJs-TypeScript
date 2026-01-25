@@ -18,7 +18,7 @@ export default function Pricing() {
         </h2>
         <div className="grid md:grid-cols-3 gap-8">
           {pricePlans.map((plan, index) => (
-            <PriceCard index={index} plan={plan} />
+            <PriceCard key={index} index={index} plan={plan} />
           ))}
         </div>
       </div>
